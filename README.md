@@ -5,7 +5,7 @@ Aplicación de Windows para escribir texto, convertirlo con voces locales de Win
 ## Preparación
 
 1. Instala VB-CABLE desde su sitio oficial y reinicia Windows si el instalador lo solicita.
-2. Ejecuta `publish\win-x64\Voxly.exe`. Es una publicación autónoma; no requiere instalar .NET. Si VB-CABLE no está instalado, Voxly avisa al abrirse y desactiva el envío al micrófono.
+2. Ejecuta `publish\win-x64\Voxly.exe`. Es una publicación autónoma; no requiere instalar .NET.
 3. También puedes abrir `TextToMic.csproj` en Visual Studio con el desarrollo de escritorio de .NET, o ejecutar desde esta carpeta:
 
    ```powershell
