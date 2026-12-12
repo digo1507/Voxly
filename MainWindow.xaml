@@ -539,6 +539,8 @@
                     BorderBrush="{StaticResource PanelBorderBrush}"
                     BorderThickness="1"
                     CornerRadius="18">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -546,7 +548,9 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
@@ -564,13 +568,158 @@
 
                     <StackPanel Grid.Row="1" Margin="0,0,0,14">
                         <TextBlock Margin="1,0,0,7"
-                                   Text="MOTOR DE VOZ"
+                                   Text="1 · TIPO DE VOZ"
+                                   Style="{StaticResource SectionLabel}" />
+                        <ComboBox x:Name="VoiceCategoryComboBox"
+                                  SelectionChanged="VoiceCategoryComboBox_SelectionChanged"
+                                  SelectedIndex="0">
+                            <ComboBoxItem Content="Voces rápidas · Windows" Tag="local" />
+                            <ComboBoxItem Content="Fish Audio" Tag="fish" />
+                            <ComboBoxItem Content="Otras voces · Edge Neural" Tag="edge" />
+                        </ComboBox>
+                        <TextBlock Margin="1,10,0,7"
+                                   Text="2 · ELIGE UNA VOZ"
                                    Style="{StaticResource SectionLabel}" />
                         <ComboBox x:Name="VoiceComboBox"
-                                  DisplayMemberPath="DisplayName" />
+                                  DisplayMemberPath="DisplayName"
+                                  SelectionChanged="VoiceComboBox_SelectionChanged" />
                     </StackPanel>
 
-                    <StackPanel Grid.Row="2" Margin="0,0,0,14">
+                    <Border x:Name="FishSettingsPanel"
+                            Grid.Row="2"
+                            Margin="0,0,0,14"
+                            Padding="12"
+                            Background="#10131C"
+                            BorderBrush="#283044"
+                            BorderThickness="1"
+                            CornerRadius="12">
+                        <StackPanel>
+                            <TextBlock Text="FISH AUDIO"
+                                       Margin="0,0,0,8"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="#BBAEFF" />
+                            <TextBlock Text="CLAVE DE API"
+                                       Margin="1,0,0,5"
+                                       Style="{StaticResource SectionLabel}" />
+                            <PasswordBox x:Name="FishApiKeyPasswordBox"
+                                         PasswordChanged="FishApiKeyPasswordBox_PasswordChanged"
+                                         MinHeight="36"
+                                         Background="#0C0D14"
+                                         Foreground="#F4F4FB"
+                                         BorderBrush="#2A2D3E"
+                                         BorderThickness="1"
+                                         Padding="9,7" />
+                            <TextBlock Text="NOMBRE PARA GUARDAR"
+                                       Margin="1,8,0,5"
+                                       Style="{StaticResource SectionLabel}" />
+                            <TextBox x:Name="FishVoiceNameTextBox"
+                                     MinHeight="36"
+                                     ToolTip="Nombre que aparecerá en tu lista de voces Fish." />
+                            <TextBlock Text="ID DE VOZ (reference_id)"
+                                       Margin="1,8,0,5"
+                                       Style="{StaticResource SectionLabel}" />
+                            <TextBox x:Name="FishReferenceIdTextBox"
+                                     TextChanged="FishReferenceIdTextBox_TextChanged"
+                                     MinHeight="36"
+                                     ToolTip="Pega aquí el ID del modelo o voz de Fish Audio." />
+                            <Grid Margin="0,9,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="56" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="48"
+                                        Height="48"
+                                        Background="#1B1D29"
+                                        BorderBrush="#303346"
+                                        BorderThickness="1"
+                                        CornerRadius="8">
+                                    <Image x:Name="FishVoiceImage"
+                                           Stretch="UniformToFill" />
+                                </Border>
+                                <Button Grid.Column="1"
+                                        Margin="8,0,0,0"
+                                        Style="{StaticResource ActionButton}"
+                                        Content="＋  Guardar esta voz"
+                                        Click="SaveFishVoiceButton_Click" />
+                            </Grid>
+                            <TextBlock Text="MODELO"
+                                       Margin="1,8,0,5"
+                                       Style="{StaticResource SectionLabel}" />
+                            <ComboBox x:Name="FishModelComboBox"
+                                      SelectionChanged="FishModelComboBox_SelectionChanged"
+                                      SelectedIndex="0">
+                                <ComboBoxItem Content="s3-pro-free" />
+                                <ComboBoxItem Content="s3-pro" />
+                                <ComboBoxItem Content="s2.1-pro" />
+                                <ComboBoxItem Content="drama-3" />
+                            </ComboBox>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="3"
+                            Margin="0,0,0,14"
+                            Padding="12"
+                            Background="#10131C"
+                            BorderBrush="#283044"
+                            BorderThickness="1"
+                            CornerRadius="12">
+                        <StackPanel>
+                            <CheckBox x:Name="ConversationModeCheckBox"
+                                      Content="ACTIVAR ASISTENTE CONVERSACIONAL"
+                                      Checked="ConversationModeCheckBox_Checked"
+                                      Unchecked="ConversationModeCheckBox_Unchecked" />
+                            <TextBlock Margin="0,5,0,8"
+                                       Text="Escucha la llamada, transcribe localmente y responde con una voz de Windows."
+                                       FontSize="10"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Margin="1,0,0,5"
+                                       Text="AUDIO DE LA LLAMADA"
+                                       Style="{StaticResource SectionLabel}" />
+                            <ComboBox x:Name="ConversationInputComboBox"
+                                      DisplayMemberPath="DisplayName" />
+                            <TextBlock Margin="1,4,0,0"
+                                       Text="Elige «Salida» del dispositivo donde oyes la llamada; Voxly la capta en paralelo y no silencia el audio."
+                                       FontSize="9"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Margin="1,8,0,5"
+                                       Text="MODELO LOCAL DE OLLAMA"
+                                       Style="{StaticResource SectionLabel}" />
+                            <TextBox x:Name="ConversationModelTextBox"
+                                     Text="qwen2.5:3b"
+                                     MinHeight="36"
+                                     ToolTip="Debe ser un modelo ya descargado en Ollama." />
+                            <TextBlock Margin="1,8,0,5"
+                                       Text="CONTEXTO DE ESTA LLAMADA (NO SE GUARDA)"
+                                       Style="{StaticResource SectionLabel}" />
+                            <TextBox x:Name="ConversationContextTextBox"
+                                     MinHeight="66"
+                                     MaxHeight="110"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto"
+                                     ToolTip="Indica quién es la persona y qué debe saber la IA." />
+                            <Border Margin="0,8,0,0"
+                                    Padding="8"
+                                    Background="#0C0D14"
+                                    CornerRadius="7">
+                                <TextBlock x:Name="ConversationLiveTextBlock"
+                                           Text="Asistente desactivado. La llamada seguirá sonando por tu dispositivo normal."
+                                           FontSize="10"
+                                           Foreground="{StaticResource TextMutedBrush}"
+                                           TextWrapping="Wrap" />
+                            </Border>
+                            <TextBlock Margin="1,7,0,0"
+                                       Text="Necesita Ollama y el modelo indicado (por ejemplo: ollama pull qwen2.5:3b). La primera activación descarga Whisper Base (~150 MB)."
+                                       FontSize="9"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Grid.Row="4" Margin="0,0,0,14">
                         <TextBlock Margin="1,0,0,7"
                                    Text="ENVIAR AUDIO A"
                                    Style="{StaticResource SectionLabel}" />
@@ -578,7 +727,7 @@
                                   DisplayMemberPath="Name" />
                     </StackPanel>
 
-                    <Border Grid.Row="3"
+                    <Border Grid.Row="5"
                             Margin="0,0,0,14"
                             Padding="12"
                             Background="#0F1119"
@@ -622,7 +771,7 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Grid.Row="4"
+                    <Border Grid.Row="6"
                             Padding="12"
                             Background="#171523"
                             BorderBrush="#332B4D"
@@ -663,13 +812,13 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Grid.Row="5"
+                    <Border Grid.Row="7"
                             Margin="0,14,0,14"
                             Background="#202231"
                             Height="1"
                             VerticalAlignment="Center" />
 
-                    <StackPanel Grid.Row="6"
+                    <StackPanel Grid.Row="8"
                                 Orientation="Horizontal"
                                 HorizontalAlignment="Stretch">
                         <Button x:Name="StopButton"
@@ -690,13 +839,14 @@
                     </StackPanel>
 
                     <TextBlock x:Name="StatusTextBlock"
-                               Grid.Row="7"
+                               Grid.Row="9"
                                Margin="1,11,1,0"
                                Text="Preparando dispositivos de audio..."
                                FontSize="10"
                                Foreground="{StaticResource TextMutedBrush}"
                                TextWrapping="Wrap" />
                 </Grid>
+                </ScrollViewer>
             </Border>
         </Grid>
 
